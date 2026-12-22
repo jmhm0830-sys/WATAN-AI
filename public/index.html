@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#6f50ad" />
+  <meta name="description" content="WATAN AI — مساعدك الذكي للكتابة والمحادثة وإنشاء الصور والفيديو." />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/style.css" />
+  <title>WATAN AI</title>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">✦</span><span>WATAN AI</span></div>
+      <button class="new-chat" id="newChat">＋ محادثة جديدة</button>
+      <div class="side-label">الأدوات</div>
+      <button class="tool active" data-mode="chat">◉ محادثة ذكية</button>
+      <button class="tool" data-mode="image">▧ إنشاء صورة</button>
+      <button class="tool" data-mode="video">▹ إنشاء فيديو</button>
+      <div class="side-bottom"><span>بواسطة محمد جمعة</span><small>نسخة تجريبية أولية</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="menu" id="menuBtn" aria-label="القائمة">☰</button>
+        <div class="mobile-brand">✦ WATAN AI</div>
+        <div class="top-actions"><span class="online-dot"></span><span>مساعدك الذكي</span></div>
+      </header>
+      <section class="workspace">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">✦</div>
+          <h1>أهلاً بك في WATAN AI</h1>
+          <p>كيف أقدر أساعدك اليوم؟</p>
+          <div class="suggestions">
+            <button data-prompt="اكتب لي رسالة جميلة">✍️ اكتب لي رسالة</button>
+            <button data-prompt="اشرح لي موضوعاً بطريقة بسيطة">💡 اشرح لي موضوعاً</button>
+            <button data-prompt="اقترح فكرة صورة إبداعية">🎨 فكرة إبداعية</button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+      <footer class="composer-wrap">
+        <div class="mode-note" id="modeNote">المحادثة الذكية</div>
+        <form class="composer" id="composer">
+          <textarea id="prompt" rows="1" placeholder="اكتب رسالتك هنا..." aria-label="اكتب رسالتك"></textarea>
+          <button class="send" type="submit" aria-label="إرسال">➤</button>
+        </form>
+        <p class="disclaimer">قد يخطئ WATAN AI أحياناً، تحقّق من المعلومات المهمة.</p>
+      </footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
