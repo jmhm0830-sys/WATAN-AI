@@ -10,7 +10,28 @@
   <title>WATAN AI</title>
 </head>
 <body>
-  <div class="app">
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand">✦ WATAN AI</div>
+      <h1 id="authTitle">أنشئ حسابك</h1>
+      <p id="authSubtitle">سجّل ببريدك الإلكتروني الحقيقي للبدء.</p>
+      <form id="authForm">
+        <div id="nameField"><label>الاسم</label><input id="authName" autocomplete="name" placeholder="اسمك" /></div>
+        <div id="emailField"><label>البريد الإلكتروني</label><input id="authEmail" type="email" autocomplete="email" required placeholder="name@example.com" /></div>
+        <div id="passwordField"><label>كلمة المرور</label><input id="authPassword" type="password" autocomplete="new-password" minlength="8" placeholder="8 أحرف على الأقل" /></div>
+        <div id="codeField" class="hidden"><label>رمز التحقق</label><input id="authCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" /></div>
+        <div id="newPasswordField" class="hidden"><label>كلمة المرور الجديدة</label><input id="authNewPassword" type="password" minlength="8" placeholder="8 أحرف على الأقل" /></div>
+        <p id="authMessage" class="auth-message" aria-live="polite"></p>
+        <button id="authSubmit" class="auth-submit" type="submit">إنشاء حساب وإرسال الرمز</button>
+      </form>
+      <div class="auth-links" id="authLinks">
+        <button type="button" data-auth-mode="login">لديك حساب؟ تسجيل الدخول</button>
+        <button type="button" data-auth-mode="forgot">نسيت كلمة المرور؟</button>
+      </div>
+      <div class="auth-footer">بواسطة محمد جمعة</div>
+    </div>
+  </section>
+  <div class="app hidden" id="app">
     <aside class="sidebar" id="sidebar">
       <div class="brand"><span class="brand-mark">✦</span><span>WATAN AI</span></div>
       <button class="new-chat" id="newChat">＋ محادثة جديدة</button>
@@ -18,7 +39,7 @@
       <button class="tool active" data-mode="chat">◉ محادثة ذكية</button>
       <button class="tool" data-mode="image">▧ إنشاء صورة</button>
       <button class="tool" data-mode="video">▹ إنشاء فيديو</button>
-      <div class="side-bottom"><span>بواسطة محمد جمعة</span><small>نسخة تجريبية أولية</small></div>
+      <div class="side-bottom"><span id="userLabel">حسابك</span><button id="logoutBtn" class="logout">تسجيل الخروج</button><small>بواسطة محمد جمعة</small></div>
     </aside>
     <main class="main">
       <header class="topbar">
