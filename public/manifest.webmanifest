@@ -1,0 +1,10 @@
+{
+  "name": "WATAN AI",
+  "short_name": "WATAN AI",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#7051ad",
+  "lang": "ar",
+  "dir": "rtl"
+}
