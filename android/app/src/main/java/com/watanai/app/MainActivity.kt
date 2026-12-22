@@ -17,11 +17,14 @@ import org.json.JSONObject
 import java.io.IOException
 
 class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); setContent { WatanChat() } }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent { WatanChat { action -> runOnUiThread(action) } }
+    }
 }
 
 @Composable
-fun WatanChat() {
+fun WatanChat(onUi: (() -> Unit) -> Unit) {
     var input by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var messages by remember { mutableStateOf(listOf("WATAN AI: أهلاً بك! أنا مساعدك الذكي. اكتب سؤالك للبدء.")) }
@@ -42,10 +45,12 @@ fun WatanChat() {
                     val body = JSONObject().put("message", q).put("history", org.json.JSONArray()).toString().toRequestBody("application/json".toMediaType())
                     val req = Request.Builder().url("${BuildConfig.API_BASE_URL}/v1/chat").post(body).build()
                     client.newCall(req).enqueue(object : Callback {
-                        override fun onFailure(call: Call, e: IOException) { runOnUiThread { messages = messages + "WATAN AI: تعذر الاتصال بالخادم. تأكد من نشر الخادم."; busy = false } }
+                        override fun onFailure(call: Call, e: IOException) {
+                            onUi { messages = messages + "WATAN AI: تعذر الاتصال بالخادم. تأكد من نشر الخادم."; busy = false }
+                        }
                         override fun onResponse(call: Call, response: Response) {
                             val answer = try { JSONObject(response.body?.string().orEmpty()).optString("reply", "لم يصل رد صالح.") } catch (_: Exception) { "حدث خطأ في قراءة الرد." }
-                            runOnUiThread { messages = messages + "WATAN AI: $answer"; busy = false }
+                            onUi { messages = messages + "WATAN AI: $answer"; busy = false }
                         }
                     })
                 }
