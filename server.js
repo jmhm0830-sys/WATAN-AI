@@ -34,27 +34,23 @@ function setSessionCookie(res, token) {
   res.cookie(SESSION_COOKIE, token, { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: SESSION_DAYS * 86400000 });
 }
 async function sendEmail(to, subject, html) {
-  if (!process.env.BREVO_API_KEY || !process.env.BREVO_SENDER_EMAIL) {
-    const e = new Error("خدمة البريد غير مفعّلة. يلزم إعداد BREVO_API_KEY وBREVO_SENDER_EMAIL في Render.");
+  if (!process.env.SMTP_USERNAME || !process.env.SMTP_PASSWORD) {
+    const e = new Error("إرسال البريد غير مكتمل: أضف بيانات Gmail SMTP في إعدادات Render.");
     e.status = 503; throw e;
   }
-  const response = await fetch("https://api.brevo.com/v3/smtp/email", {
-    method: "POST",
-    headers: { "api-key": process.env.BREVO_API_KEY, "Content-Type": "application/json", accept: "application/json" },
-    body: JSON.stringify({
-      sender: { name: "WATAN AI", email: process.env.BREVO_SENDER_EMAIL },
-      to: [{ email: to }],
-      subject,
-      htmlContent: html
-    })
+  const nodemailer = await import("nodemailer");
+  const transporter = nodemailer.createTransport({
+    host: process.env.SMTP_HOST || "smtp.gmail.com",
+    port: Number(process.env.SMTP_PORT || 465),
+    secure: Number(process.env.SMTP_PORT || 465) === 465,
+    auth: { user: process.env.SMTP_USERNAME, pass: process.env.SMTP_PASSWORD }
   });
-  if (!response.ok) {
-    const body = await response.text();
-    console.error("Brevo email error", response.status, body.slice(0, 500));
-    const e = new Error("تعذّر إرسال البريد. تأكد من تفعيل المرسل في خدمة البريد.");
-    e.status = 502; throw e;
-  }
+  await transporter.sendMail({
+    from: process.env.SMTP_FROM_EMAIL || process.env.SMTP_USERNAME,
+    to, subject, html
+  });
 }
+
 async function initDb() {
   if (!pool) return;
   await pool.query(`
