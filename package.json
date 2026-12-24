@@ -1,0 +1,12 @@
+{
+  "name": "watan-race-live",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node live-server.cjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "tiktok-live-connector": "^2.0.0"
+  }
+}
