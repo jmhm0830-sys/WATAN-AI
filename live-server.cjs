@@ -9,13 +9,14 @@ app.get('/health',(req,res)=>res.json({ok:true}));
 app.post('/connect',async(req,res)=>{
  const username=String(req.body.username||'').replace(/^@/,'').toLowerCase();
  if(!/^[a-z0-9._]{2,24}$/.test(username))return res.status(400).json({error:'اسم حساب غير صالح'});
+ if(req.get('origin')&&req.get('origin')!==allowed)return res.sendStatus(403);
  if(sessions.has(username))return res.status(409).json({error:'الحساب متصل بالفعل'});
  if(sessions.size>=20)return res.status(429).json({error:'الخادم مشغول'});
  const token=require('crypto').randomBytes(24).toString('hex');
  const conn=new TikTokLiveConnection(username);
- const session={conn,token,client:null};sessions.set(username,session);
+ const session={conn,token,client:null,seen:new Map()};sessions.set(username,session);
  const send=(event,data)=>{if(session.client)session.client.write('event: '+event+'\ndata: '+JSON.stringify(data)+'\n\n')};
- conn.on(WebcastEvent.GIFT,d=>{if(d.giftType===1&&!d.repeatEnd)return;send('gift',{giftId:String(d.giftId),name:String(d.gift?.name||d.giftName||''),diamonds:Number(d.diamondCount||d.gift?.diamondCount||0),count:Number(d.repeatCount||1),fan:String(d.user?.nickname||d.user?.uniqueId||'داعم'),avatar:String(d.user?.profilePictureUrl||'')})});
+ conn.on(WebcastEvent.GIFT,d=>{if(d.giftType===1&&!d.repeatEnd)return;const key=String(d.msgId||d.groupId||'');const now=Date.now();for(const [k,t] of session.seen)if(now-t>300000)session.seen.delete(k);if(key&&session.seen.has(key))return;if(key)session.seen.set(key,now);send('gift',{giftId:String(d.giftId),name:String(d.gift?.name||d.giftName||''),diamonds:Number(d.diamondCount||d.gift?.diamondCount||0),count:Number(d.repeatCount||1),fan:String(d.user?.nickname||d.user?.uniqueId||'داعم'),avatar:String(d.user?.profilePictureUrl||'')})});
  conn.on('disconnected',()=>{send('status',{message:'انقطع اتصال تيك توك'});sessions.delete(username)});
  conn.on('error',()=>send('status',{message:'خطأ في اتصال تيك توك'}));
  try{await conn.connect();res.json({username,token})}catch(e){sessions.delete(username);res.status(502).json({error:'تعذر الاتصال بالبث. تأكد أن الحساب يبث الآن.'})}
