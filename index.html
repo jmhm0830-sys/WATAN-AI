@@ -49,4 +49,4 @@ function records(){try{const r=JSON.parse(localStorage.getItem('watanRaceRecords
 function recordRace(){const max=Math.max(...totals.values());const r=records();r.push({date:new Date().toISOString(),winner:teams.find(t=>t.score>=config.target).name,leaders:[...totals].filter(x=>x[1]===max).map(x=>({name:x[0],points:x[1]}))});try{localStorage.setItem('watanRaceRecordsV1',JSON.stringify(r))}catch(e){$('notice').textContent='تعذر حفظ السجل'}showRecords()}
 function showRecords(){$('history').replaceChildren();const r=records();if(!r.length){$('history').textContent='لا توجد سباقات مكتملة';return}r.slice().reverse().forEach(x=>{const el=document.createElement('p');el.className='record';el.textContent=new Date(x.date).toLocaleString('ar')+' — '+(x.winner||'')+' — '+x.leaders.map(y=>y.name+' ('+y.points+' نقطة)').join('، ');$('history').append(el)})}
 settings();render();showRecords();
-</script></html>
+</script><script src="live-client.js"></script></html>
