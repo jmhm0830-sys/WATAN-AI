@@ -21,6 +21,7 @@ while(config.values.length<icons.length)config.values.push([100,150,200,500,1000
 if(!Array.isArray(config.giftGroups))config.giftGroups=Array.from({length:8},(_,j)=>config.mapping.map((m,i)=>m===j?i:-1).filter(i=>i>=0));
 while(config.giftGroups.length<8)config.giftGroups.push([]);
 if(!Array.isArray(config.customGifts))config.customGifts=[];
+config.values=config.values.slice(0,10);
 config.customGifts.forEach(g=>{icons.push(g.icon+' '+g.name);config.values.push(g.points)});
 
 let teams=config.teams.map(t=>({...t,score:0})),totals=new Map(),fans=[],won=false;
